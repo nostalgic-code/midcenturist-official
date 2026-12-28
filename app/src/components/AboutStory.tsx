@@ -135,7 +135,7 @@ function Hero() {
           <span className="label-caps text-white/60">About Midcenturist</span>
         </motion.div>
 
-        <h1 className="font-serif text-[clamp(2.8rem,7vw,6.5rem)] font-light text-white leading-[0.95] max-w-4xl">
+        <h1 className="font-serif text-[clamp(1.8rem,10.5vw,2.8rem)] md:text-[clamp(2.8rem,7vw,6.5rem)] font-light text-white leading-[0.95] max-w-4xl">
           <div className="overflow-hidden">
             <motion.span
               className="block"

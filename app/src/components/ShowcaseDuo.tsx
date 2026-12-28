@@ -36,7 +36,7 @@ const PANELS = [
 
 export default function ShowcaseDuo() {
   return (
-    <section className="border-t border-brand-rule mt-10 md:mt-16">
+    <section className="border-t border-brand-rule">
       <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-brand-rule">
         {PANELS.map((panel, i) => (
           <Panel key={panel.label} panel={panel} index={i} />

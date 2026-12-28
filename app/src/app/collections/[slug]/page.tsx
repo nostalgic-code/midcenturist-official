@@ -56,10 +56,6 @@ export default async function CollectionPage({ params }: { params: { slug: strin
             {products.length} piece{products.length !== 1 ? 's' : ''} in this collection
           </p>
         </div>
-        <div
-          className="absolute -right-24 top-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full border border-brand-black/[0.04]"
-          aria-hidden="true"
-        />
       </div>
 
       {/* Products Grid */}
