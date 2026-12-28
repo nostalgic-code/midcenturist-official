@@ -20,6 +20,7 @@ const SORTS: { value: SortKey; label: string }[] = [
 const BADGES = ['New In', 'Last One', 'Sale']
 const PILLS = CATEGORIES.map((c) => ({ slug: c.href.split('/').pop()!, label: c.label }))
 const PAGE = 24
+const TITLES = { live: 'All Pieces', sold: 'Sold Pieces', archived: 'The Archive' }
 
 const price = (p: Product) => p.variants[0]?.effective_price
 
@@ -34,7 +35,7 @@ function sortProducts(list: Product[], sort: SortKey) {
 }
 
 /** The shop page: category and badge filters (kept in the URL), sort and search. */
-export default function ShopView({ products }: { products: Product[] }) {
+export default function ShopView({ products, status }: { products: Product[]; status: 'live' | 'sold' | 'archived' }) {
   const params = useSearchParams()
   const category = PILLS.find((c) => c.slug === params.get('category'))
   const badge = BADGES.find((b) => b === params.get('badge'))
@@ -72,12 +73,12 @@ export default function ShopView({ products }: { products: Product[] }) {
         <div className="max-w-7xl mx-auto px-8 md:px-12 py-20 md:py-28 relative z-10">
           <span className="label-caps text-brand-muted mb-3 block">The Collection</span>
           <h1 className="font-serif text-[clamp(2.5rem,5vw,4rem)] font-light text-brand-black leading-[1.05] mb-3">
-            {category?.label ?? badge ?? 'All Pieces'}
+            {category?.label ?? badge ?? TITLES[status]}
           </h1>
           <div className="rule w-12 my-5" aria-hidden="true" />
           <p className="text-brand-muted uppercase tracking-widest-2 text-[0.6rem] font-light" role="status">
             {list.length} piece{list.length !== 1 ? 's' : ''}
-            {category || badge || query ? '' : ' in the collection'}
+            {category || badge || query || status !== 'live' ? '' : ' in the collection'}
           </p>
         </div>
       </div>
@@ -149,7 +150,7 @@ export default function ShopView({ products }: { products: Product[] }) {
           ) : (
             <div className="text-center py-28">
               <p className="font-serif text-2xl text-brand-black/50 mb-3">
-                {products.length === 0 ? 'New pieces are on their way' : 'No pieces found'}
+                {products.length === 0 ? (status === 'live' ? 'New pieces are on their way' : 'Nothing here yet') : 'No pieces found'}
               </p>
               <p className="text-brand-muted uppercase tracking-widest-2 text-[0.6rem] font-light">
                 {products.length === 0 ? 'Please check back soon' : 'Try another category or search'}

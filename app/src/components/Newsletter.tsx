@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { ApiError, subscribeNewsletter } from '@/lib/api'
 import { MaskLines } from '@/components/motion/MaskLines'
 import { Reveal } from '@/components/motion/Reveal'
@@ -23,6 +23,9 @@ export default function Newsletter() {
     area: '',
   })
   const [isLoading, setIsLoading] = useState(false)
+  // Until the page is interactive, a submit would reload it and lose the details
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -96,7 +99,7 @@ export default function Newsletter() {
               </p>
             )}
             <div className="newsletter__submit">
-              <Button type="submit" disabled={isLoading}>
+              <Button type="submit" disabled={!ready || isLoading}>
                 {isLoading ? 'Subscribing…' : <>Subscribe &rarr;</>}
               </Button>
             </div>

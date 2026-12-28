@@ -59,7 +59,7 @@ export default function ProductCard({
       ? product.variants[0]?.price
       : undefined
     const displayImage = product.primary_image?.url || product.images[0]?.url || ''
-    const displayBadge = product.badge === 'Last One' || product.status === 'sold' ? 'Last One' : product.badge
+    const displayBadge = product.status === 'sold' || product.status === 'archived' ? 'Sold' : product.badge
     const displaySold = product.status === 'sold' || product.status === 'archived'
     const isAvailable = product.variants[0]?.is_available && !displaySold
 
@@ -88,14 +88,16 @@ export default function ProductCard({
           aria-label={`${displayName}, ${displayEra} ${displayMaterial}, R${displayPrice}`}
         >
           <div className="relative w-full overflow-hidden bg-brand-off" style={{ aspectRatio: '3/4' }}>
-            <Image
-              src={displayImage}
-              alt={`${displayName} — ${displayEra} ${displayMaterial}`}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-all duration-[800ms] ease-out-expo group-hover:scale-[1.06]"
-              loading="lazy"
-            />
+            {displayImage && (
+              <Image
+                src={displayImage}
+                alt={`${displayName} — ${displayEra} ${displayMaterial}`}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover transition-all duration-[800ms] ease-out-expo group-hover:scale-[1.06]"
+                loading="lazy"
+              />
+            )}
 
             {/* Subtle hover overlay */}
             <div

@@ -1,10 +1,11 @@
 'use client'
 
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { motion, Variants } from 'framer-motion'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { sendEnquiry } from '@/lib/api'
 import { faPhone, faEnvelope, faLocationDot, faClock } from '@fortawesome/free-solid-svg-icons'
 import { faInstagram, faFacebookF, faTiktok, faXTwitter } from '@fortawesome/free-brands-svg-icons'
 
@@ -35,6 +36,14 @@ const CONTACT_INFO = [
   },
 ]
 
+const SUBJECTS: Record<string, string> = {
+  product: 'Product Enquiry',
+  purchase: 'Purchase Enquiry',
+  delivery: 'Delivery/Courier Enquiry',
+  sell: 'Sell a Piece',
+  general: 'General Enquiry',
+}
+
 const SOCIALS = [
   { icon: faInstagram, href: 'https://instagram.com', label: 'Instagram' },
   { icon: faFacebookF, href: 'https://facebook.com', label: 'Facebook' },
@@ -57,6 +66,11 @@ export default function ContactPage() {
 
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  // Until the page is interactive, a submit would reload it and lose the message
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
+  const [error, setError] = useState('')
 
   useGSAP(
     () => {
@@ -99,9 +113,18 @@ export default function ContactPage() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    setSubmitted(true)
+    setError('')
+    setSending(true)
+    try {
+      await sendEnquiry({ ...form, subject: SUBJECTS[form.subject] })
+      setSubmitted(true)
+    } catch {
+      setError('Sorry, your message could not be sent. Please try again, or email shop@midcenturist.co.za.')
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -320,11 +343,9 @@ export default function ContactPage() {
                       className="w-full border border-brand-black/12 bg-white/80 px-4 py-3 font-sans text-[0.85rem] font-light text-brand-black focus:border-brand-black/40 focus:outline-none transition-colors"
                     >
                       <option value="">Select a topic</option>
-                      <option value="product">Product Enquiry</option>
-                      <option value="purchase">Purchase Enquiry</option>
-                      <option value="delivery">Delivery/Courier Enquiry</option>
-                      <option value="sell">Sell a Piece</option>
-                      <option value="general">General Enquiry</option>
+                      {Object.entries(SUBJECTS).map(([value, label]) => (
+                        <option key={value} value={value}>{label}</option>
+                      ))}
                     </select>
                   </div>
 
@@ -344,11 +365,14 @@ export default function ContactPage() {
                     />
                   </div>
 
+                  {error && <p role="alert" className="text-[0.8rem] text-red-700">{error}</p>}
+
                   <button
                     type="submit"
-                    className="w-full bg-brand-black text-white py-4 font-sans text-[0.7rem] uppercase tracking-[0.2em] font-light transition-all duration-300 hover:bg-[#1f1a15]"
+                    disabled={!ready || sending}
+                    className="disabled:opacity-50 w-full bg-brand-black text-white py-4 font-sans text-[0.7rem] uppercase tracking-[0.2em] font-light transition-all duration-300 hover:bg-[#1f1a15]"
                   >
-                    Send Message
+                    {sending ? 'Sending…' : 'Send Message'}
                   </button>
                 </form>
               </>

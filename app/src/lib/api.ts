@@ -183,6 +183,7 @@ export interface ProductFilters {
   collection?: string
   featured?: boolean
   badge?: 'New In' | 'Last One' | 'Sale'
+  status?: 'live' | 'sold' | 'archived'
   page?: number
   limit?: number
 }
@@ -193,6 +194,7 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Product
   if (filters.collection) params.set('collection', filters.collection)
   if (filters.featured) params.set('featured', 'true')
   if (filters.badge) params.set('badge', filters.badge)
+  if (filters.status) params.set('status', filters.status)
   if (filters.page) params.set('page', String(filters.page))
   if (filters.limit) params.set('limit', String(filters.limit))
 
@@ -300,6 +302,20 @@ export async function subscribeNewsletter(data: {
   source?: string
 }): Promise<{ message: string }> {
   return apiFetch('/api/newsletter/subscribe', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  })
+}
+
+// ─── Enquiries ────────────────────────────────────────────────────────────────
+
+export async function sendEnquiry(data: {
+  name: string
+  email: string
+  subject?: string
+  message: string
+}): Promise<{ message: string }> {
+  return apiFetch('/api/enquiries', {
     method: 'POST',
     body: JSON.stringify(data),
   })
