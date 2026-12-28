@@ -72,11 +72,6 @@ export default function CategoriesPage() {
             Explore our curated rooms — each filled with authenticated mid-century pieces, restored and ready for your space.
           </p>
         </div>
-        {/* Decorative circle */}
-        <div
-          className="absolute -right-24 top-1/2 -translate-y-1/2 w-[360px] h-[360px] rounded-full border border-brand-black/[0.04]"
-          aria-hidden="true"
-        />
       </div>
 
       {/* Category grid */}

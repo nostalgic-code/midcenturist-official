@@ -27,10 +27,6 @@ export default async function CollectionsPage() {
             Curated groupings of our finest pieces, assembled around themes, eras, and design movements.
           </p>
         </div>
-        <div
-          className="absolute -right-24 top-1/2 -translate-y-1/2 w-[360px] h-[360px] rounded-full border border-brand-black/[0.04]"
-          aria-hidden="true"
-        />
       </div>
 
       {/* Collections Grid */}

@@ -24,8 +24,8 @@ html {
 }
 
 body {
-  font-family: 'Century Gothic', 'Josefin Sans', sans-serif;
-  font-weight: 200;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-weight: 300;
   background-color: #ffffff;
   color: #0c0b0a;
   overflow-x: hidden;
@@ -35,14 +35,14 @@ body {
 
 /* ─── Premium Typography ─── */
 .display-heading {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-poppins), system-ui, sans-serif;
   font-weight: 300;
   line-height: 0.92;
   letter-spacing: -0.02em;
 }
 
 .label-caps {
-  font-family: 'Century Gothic', 'Josefin Sans', sans-serif;
+  font-family: var(--font-poppins), system-ui, sans-serif;
   font-size: 0.6rem;
   font-weight: 300;
   letter-spacing: 0.25em;
@@ -196,10 +196,25 @@ body {
 }
 
 /* ─── Page Transition ─── */
+/* opacity only: a transform on <main> would break the pinned homepage sections */
 @keyframes pageIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 main {
-  animation: pageIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  padding-top: var(--header-h);
+  overflow-x: clip;
+  animation: pageIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* ─── Homepage hero: keeps its original fonts ─── */
+.hero-original,
+.hero-original .font-sans,
+.hero-original .label-caps {
+  font-family: 'Century Gothic', 'Josefin Sans', sans-serif;
+}
+.hero-original { font-weight: 200; }
+.hero-original .font-serif,
+.hero-original .display-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
 }

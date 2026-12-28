@@ -21,8 +21,9 @@ const config: Config = {
         'status-arch':  '#dc2626',
       },
       fontFamily: {
-        sans: ['"Century Gothic"', '"Josefin Sans"', 'sans-serif'],
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['var(--font-poppins)', 'system-ui', 'sans-serif'],
+        // headings share the same family; the homepage hero keeps its own fonts (see .hero-original)
+        serif: ['var(--font-poppins)', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
         'widest-2': '0.25em',
