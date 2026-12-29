@@ -7,7 +7,6 @@ import { usePathname } from 'next/navigation'
 import { NAV_LINKS, SOCIAL_LINKS } from '@/lib/constants'
 import { useCart } from '@/context/CartContext'
 import { RollText } from '@/components/ui/RollText'
-import { pad } from '@/lib/gsap'
 
 /** Fixed header (logo left, menu toggle centre, shop/search/cart right) and the full-screen menu it opens. */
 export default function Navbar() {
@@ -62,7 +61,12 @@ export default function Navbar() {
                 openCart()
               }}
             >
-              <RollText>Cart ({pad(itemCount)})</RollText>
+              <svg className="header__cart" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M1.5 2.5h2.4l2.2 10.8h9.6l2-8H4.5" />
+                <circle cx="7.4" cy="16.8" r="1.1" />
+                <circle cx="14.6" cy="16.8" r="1.1" />
+              </svg>
+              <RollText>Cart ({itemCount})</RollText>
             </button>
           </div>
         </div>

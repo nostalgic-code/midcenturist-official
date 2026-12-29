@@ -5,7 +5,6 @@ import { AboutIntro } from '@/components/home/AboutIntro'
 import { ExploreProducts } from '@/components/home/ExploreProducts'
 import { CategoryScroller } from '@/components/home/CategoryScroller'
 import { StoryBand } from '@/components/home/StoryBand'
-import { BestSellers } from '@/components/home/BestSellers'
 import { getProducts } from '@/lib/api'
 import type { HeroSlide } from '@/types'
 
@@ -80,15 +79,9 @@ const HERO_SLIDES: HeroSlide[] = [
 
 export default async function HomePage() {
   let explore: import('@/lib/api').Product[] = []
-  let bestSellers: import('@/lib/api').Product[] = []
 
   try {
-    const [first, second] = await Promise.all([
-      getProducts({ limit: 8 }),
-      getProducts({ limit: 8, page: 2 }),
-    ])
-    explore = first.products
-    bestSellers = (second.products.length > 0 ? second.products : first.products).slice(0, 4)
+    explore = (await getProducts({ limit: 8 })).products
   } catch (e) {
     console.error('Failed to fetch homepage products', e)
   }
@@ -105,7 +98,6 @@ export default async function HomePage() {
       <ExploreProducts products={explore} />
       <CategoryScroller />
       <StoryBand />
-      <BestSellers products={bestSellers} />
       <Newsletter />
     </>
   )
