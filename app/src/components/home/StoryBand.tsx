@@ -1,6 +1,5 @@
 import { Fragment } from 'react';
 import { MaskLines } from '@/components/motion/MaskLines';
-import { Parallax } from '@/components/motion/Parallax';
 import { Reveal } from '@/components/motion/Reveal';
 import { Button } from '@/components/ui/Button';
 import { Media } from '@/components/ui/Media';
@@ -19,9 +18,9 @@ export function StoryBand() {
           ]}
         />
         <Reveal className="story__photo">
-          <Parallax>
-            <Media dark src="/images/suede%20chairs/images/PHOTO-2026-04-15-18-50-43.jpg" position="center 70%" alt="A pair of restored velvet club chairs" label="full-width detail shot (grain, joinery, upholstery)" />
-          </Parallax>
+          <div className="story__frame">
+            <Media dark src="/images/suede%20chairs/images/PHOTO-2026-04-15-18-50-43.jpg" position="center bottom" alt="A pair of restored velvet club chairs" label="full-width detail shot (grain, joinery, upholstery)" />
+          </div>
           <div className="story__cta">
             <Button href="/shop" variant="light">
               Explore collection &rarr;

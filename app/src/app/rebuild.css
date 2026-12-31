@@ -161,7 +161,8 @@ a:hover > .rl > span, button:hover:not(:disabled) > .rl > span { transform: tran
 .cat__body p { font-size: 15px; font-weight: 300; line-height: 1.55; color: var(--muted); }
 .story { padding-top: 110px; padding-bottom: 110px; }
 .story__photo { position: relative; margin-top: 56px; }
-.story__photo .par { height: 540px; }
+/* Shaped to the photo and anchored to its base, so both chairs stay fully in view */
+.story__frame { aspect-ratio: 16 / 10; width: 100%; max-height: max(88vh, 480px); overflow: hidden; }
 .story__cta { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 28px; pointer-events: none; }
 .story__cta > * { pointer-events: auto; }
 .newsletter { padding-top: 150px; padding-bottom: 150px; text-align: center; }
@@ -209,6 +210,8 @@ a:hover > .rl > span, button:hover:not(:disabled) > .rl > span { transform: tran
   .newsletter { padding-top: 100px; padding-bottom: 100px; }
 }
 @media (max-width: 600px) {
+  .story__photo { margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); }
+  .story__frame { aspect-ratio: 4 / 3; }
   .header__right { gap: 16px; }
   .newsletter__form { grid-template-columns: minmax(0, 1fr); }
   .grid-products { gap: 40px 16px; }
